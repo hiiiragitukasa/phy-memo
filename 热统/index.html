@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>热统 · 从热力学到统计力学</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#202f39;font:17px/1.95 system-ui,sans-serif}nav{position:fixed;inset:0 auto 0 0;width:244px;padding:52px 22px;background:#102e35;color:#f7ecd9;overflow:auto}nav b{display:block;font: bold 32px serif;margin:10px 12px 32px}nav a{display:block;color:#e1eeeb;padding:7px 10px;font-size:15px;border-radius:6px}nav a:hover,nav a.on{background:#285059;color:white}main{margin-left:244px}section{max-width:875px;margin:auto;padding:52px 40px;border-bottom:1px solid #bacac5}small{color:#ac552c;letter-spacing:2px;font:bold 13px monospace}nav small{color:#e8b284;margin-left:12px}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.45}h1{font-size:32px;margin:15px 0 30px}h2{font-size:22px;margin-top:36px;color:#116259}a{color:#006e66;text-decoration:none}table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:9px;border-bottom:1px solid #cbdad6;text-align:left}th{background:#e4efeb}math{font-size:1.12em}math[display=block]{display:block;padding:19px 8px;background:#eef3ee;overflow:auto;border-left:3px solid #288579;margin:22px 0}p:has(>strong:first-child){padding:12px 18px;background:#f4ebdc;margin:0}details{background:#f4ebdc;padding:12px 18px}summary{cursor:pointer;color:#945032}footer{display:flex;justify-content:space-between;margin-top:34px;font-size:15px}@media(max-width:850px),print{nav{display:none}main{margin:0}section{padding:24px 15px}table{display:block;overflow:auto}h1{font-size:26px}}@media print{section{break-before:page}section:first-child{break-before:auto}footer{display:none}math,p,table{break-inside:avoid}}
-</style><nav><small>PHY / MEMO</small><b>热统</b><a href="#s0">00　阅读目录</a><a href="#s1">01　功、热与熵</a><a href="#s2">02　热力学势与响应</a><a href="#s3">03　微观计数与温度</a><a href="#s4">04　热库与系综</a><a href="#s5">05　理想气体</a><a href="#s6">06　不可逆性</a></nav><main><section id="s0"><small>THERMODYNAMICS　/　00</small><h1 id="热统从热力学到统计力学">热统｜从热力学到统计力学</h1>
-<p>先看同一团气体如何膨胀，再把视角移到粒子和热库，最后回到最初的问题——孤立系统的熵为什么会增加？</p>
+</style><nav><small>PHY / MEMO</small><b>热统</b><a href="#s0">00　阅读目录</a><a href="#landau1">§1　统计分布</a><a href="#s1">01　功、热与熵</a><a href="#s2">02　热力学势与响应</a><a href="#s3">03　微观计数与温度</a><a href="#s4">04　热库与系综</a><a href="#s5">05　理想气体</a><a href="#s6">06　不可逆性</a></nav><main><section id="s0"><small>THERMODYNAMICS　/　00</small><h1 id="热统从热力学到统计力学">热统｜从热力学到统计力学</h1>
+<h2>朗道《统计物理学Ⅰ》· 第五版</h2><p><a href="#landau1">第一章　§1　统计分布 →</a>　相体积、平均值与统计平衡</p><h2>基础专题</h2><p>先看同一团气体如何膨胀，再把视角移到粒子和热库，最后回到最初的问题——孤立系统的熵为什么会增加？</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -59,7 +59,34 @@
 <h2 id="复习方法">复习方法</h2>
 <p>第一遍按顺序读。第二遍合上笔记，分别用可逆参考路径、Maxwell 关系、配分函数和空间计数求理想气体体积翻倍的熵变。逐一指出每种推导用到了哪些假设。</p>
 <p>这组笔记覆盖平衡热统的基础和不可逆性入门。后续可从第 02 篇接相平衡，从第 04 篇接量子统计与相变，从第 06 篇接动理学。</p>
-<footer><a href="#s0">返回目录 ↑</a><a href="#s1">功、热与熵 →</a></footer></section><section id="s1"><small>THERMODYNAMICS　/　01</small><h1 id="功热与熵">01　功、热与熵</h1>
+<footer><a href="#s0">返回目录 ↑</a><a href="#s1">功、热与熵 →</a></footer></section><section id="landau1"><small>朗道 · 统计物理学 Ⅰ　/　第一章</small>
+<h1>§1　统计分布</h1>
+<p>在一个大容器里给左半箱的粒子计数。长时间平均恰好有一半粒子在左侧。凭这一条记录，能断定气体已经平衡吗？先把这句话里的“平均”写清楚。</p>
+<h2>一　从一条轨道定义概率</h2>
+<p>取宏观物体的一部分作为子系统。它与其余部分的作用在短时间内可能很弱，长时间积累却足以改变它的运动。若它有 s 个自由度，一个瞬时状态由 s 对正则变量指定，相点 x=(p,q) 所在的空间 Γ 有 2s 维。以下 T 表示观察时长。</p>
+<p>在 Γ 中划出小区域 A。每次相点进入就开始计时，离开就停表，把所有停留时间相加。若从 [0,T] 均匀抽取观察时刻，落入 A 的概率恰好为</p>
+<math display="block"><msub><mi>w</mi><mi>T</mi></msub><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>Δ</mi><msub><mi>t</mi><mi>A</mi></msub></mrow><mi>T</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><msub><mn>1</mn><mi>A</mi></msub><mo>(</mo><mi>x</mi><mo>(</mo><mi>t</mi><mo>))</mo><mi>d</mi><mi>t</mi></math>
+<p>指示函数在 A 内取 1，在外取 0。十次穿过、每次一秒，与一次停留十秒，给出的权重相同。若长期比例收敛，就记其极限为 w(A)。</p>
+<table><tr><th>对象</th><th>记号</th><th>回答的问题</th></tr><tr><td>相空间</td><td>Γ</td><td>哪些变量共同指定一个状态？</td></tr><tr><td>相体积元</td><td>dp dq = dp₁…dpₛ dq₁…dqₛ</td><td>小区域有多大？</td></tr><tr><td>概率元</td><td>dw = ρ(p,q) dp dq</td><td>观察落在其中的权重有多大？</td></tr></table>
+<p>若把相体积元另记作 dω，则 dw = ρ dω。拉丁字母 w 与希腊字母 ω 在这里承担不同角色。归一化要求 ∫<sub>Γ</sub> ρ dp dq = 1。相体积有量纲，概率无量纲，故密度有相体积的倒数量纲。</p>
+<h2>二　平均值上方的横线省去了什么？</h2>
+<p>先用有限个读数代替连续仪器。把相空间分成互不重叠的区域 Aᵢ，仪器在每一区域内显示固定值 fᵢ。把读数按时刻排列，或按读数分组，得到严格相同的和。</p>
+<math display="block"><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>f</mi><mo>(</mo><mi>x</mi><mo>(</mo><mi>t</mi><mo>))</mo><mi>d</mi><mi>t</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>f</mi><mi>i</mi></msub><mfrac><mrow><mi>Δ</mi><msub><mi>t</mi><mi>i</mi></msub></mrow><mi>T</mi></mfrac></math>
+<p>先取长时间极限，再逐步细化读数。对有界、可由这些阶梯函数一致逼近的 f，若各区域的极限概率由同一密度给出，就得到</p>
+<math display="block"><mover accent="true"><mi>f</mi><mo>¯</mo></mover><mo>=</mo><msub><mo>∫</mo><mi>Γ</mi></msub><mi>f</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo><mi>ρ</mi><mo>(</mo><mi>p</mi><mo>,</mo><mi>q</mi><mo>)</mo><mi>d</mi><mi>p</mi><mspace width=".2em"/><mi>d</mi><mi>q</mi></math>
+<p>这里有两层逻辑。用同一条轨道的停留比例重写时间平均，是分组求和。若先从力学之外给出一个候选分布，再宣称几乎所有初态都会得到它的平均值，就需要额外论证。前一层没有证明后一层。</p>
+<details><summary>数学补充 · 极限存在，为什么还可能没有密度？</summary><p>固定能量的一维谐振子在二维相平面的一条椭圆上周期运动。整周期平均存在，椭圆的概率为 1，但其二维面积为 0。任何对面积可积的普通密度在零面积集合上的积分都为 0。因此这条轨道的概率测度对面积是奇异的。仍可沿轨道按时间积分。这个例子也解释了为什么讨论子系统时要认真考虑它与环境的能量交换。</p></details>
+<h2>三　统计平衡比平均值多说了什么？</h2>
+<p>令 X 为左半箱粒子数占比。下列两个模型都有长期均值 1/2。比较的是任意时刻偏离均值的幅度，先不讨论达到平衡需要多久。</p>
+<p><strong>模型 A</strong>　所有粒子同步地在左右两侧往返，两边各占一半时间。X 只能取 0 或 1，方差为 1/4。平均值 1/2 一次也观测不到。</p>
+<p><strong>模型 B</strong>　平衡理想气体中，每个粒子独立地以一半概率出现在左侧。粒子数为 N 时，左侧计数服从二项分布。独立使方差相加，故 Var(X) = N × (1/4) / N² = 1/(4N)。</p>
+<div style="padding:20px;background:#e4efeb"><label for="count">粒子数　<output id="num">10,000</output></label><input id="count" style="width:100%;accent-color:#116259" type="range" min="0" max="8" value="4" step="1" oninput="let n=10**this.value;document.getElementById('num').value=n.toLocaleString('en-US');document.getElementById('sd').value=50/Math.sqrt(n);document.getElementById('band').style.width=100/Math.sqrt(n)+'%'">
+<div>左侧占比的均值 ± 一个标准差</div>同步往返　50% ± 50 个百分点<div style="height:12px;background:#ac552c"></div>独立粒子　50% ± <output id="sd">0.5</output> 个百分点<div style="background:#cdded9;height:12px"><div id="band" style="height:12px;background:#116259;margin:auto;width:1%"></div></div><div style="display:flex;justify-content:space-between"><span>0</span><span>1/2</span><span>1</span></div></div>
+<p>色条只表示标准差的尺度，不表示所有可能取值。由切比雪夫不等式，模型 B 中偏差至少为 ε 的概率至多为 1/(4Nε²)。固定实验分辨率时，大系统出现可见偏差的概率很小。这正是从平均值走向典型读数的关键一步。</p>
+<p>对外界条件固定的宏观系统，统计平衡意味着描述整体及其宏观部分的量在绝大多数时刻都接近平衡值，仍允许涨落。单个粒子的动量可以剧烈变化。只检查一个量也不足以判定整个系统平衡，例如左右粒子数相等时仍可能存在温差。</p>
+<details><summary>自测 · 长期平均能否告诉我们弛豫时间？</summary><p>不能。把一段固定时长的非平衡过程接到一条有长期平均的有界记录之前，它对平均值的影响随 T 增大趋于零。起始阶段却可以任意长。要研究弛豫，必须保留时间顺序及初态信息。</p></details>
+<p>下一节 §2 的问题已经出现了。如果粒子之间存在关联，方差求和中多出的协方差项会不会大到抵消 N² 这个分母？</p>
+<footer><a href="#s0">返回目录 ↑</a><a href="#s6">延伸阅读 · 不可逆性</a></footer></section><section id="s1"><small>THERMODYNAMICS　/　01</small><h1 id="功热与熵">01　功、热与熵</h1>
 <p>抽掉绝热刚性容器中央的隔板，让左半边的理想气体向右半边真空膨胀。等气体重新平衡，它没吸热，为什么熵却增加了？</p>
 <h2 id="先算实际过程">先算实际过程</h2>
 <p>第一定律给出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>δ</mi><mi>Q</mi><mo>−</mo><mi>δ</mi><mi>W</mi></mrow><annotation encoding="application/x-tex">dU=\delta Q-\delta W</annotation></semantics></math>。若边界像活塞一样移动，克服外压所做的功为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mi>W</mi><mo>=</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">t</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\delta W=P_{\mathrm{ext}}\,dV</annotation></semantics></math>。只有在力学可逆极限下才能把外压直接换成系统压强。</p>
