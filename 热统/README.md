@@ -1,5 +1,7 @@
 # 热统｜从热力学到统计力学
 
+**[下载 HTML 合订本](https://github.com/hiiiragitukasa/phy-memo/raw/refs/heads/main/热统/index.html)** · 保存后用浏览器打开，可离线阅读。后续更新以 [index.html](index.html) 为准，下方 Markdown 链接保留原稿。
+
 先看同一团气体如何膨胀，再把视角移到粒子和热库，最后回到最初的问题——孤立系统的熵为什么会增加？
 
 | 顺序 | 笔记 | 读完应能独立回答 |
